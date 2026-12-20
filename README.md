@@ -135,6 +135,64 @@ connect the instance > create hostname Ansible-control-node > sudo su - to switc
    <img width="1917" height="1102" alt="image" src="https://github.com/user-attachments/assets/9dde7ebc-5967-4375-8bc4-89c7b683e112" />
    we see that the user is not created.
 
+ We will login into each instance Webserver 1,2,3 with public ip and private key pair and connect all these instances and run the 6 steps to create the user in all three servers
+ Webserver1
+ <img width="1915" height="1117" alt="image" src="https://github.com/user-attachments/assets/e1760603-b8fc-4f38-b8fe-21b9bb8bf224" />
+
+Webserver2
+<img width="1917" height="1117" alt="image" src="https://github.com/user-attachments/assets/9f696a28-bf5b-4768-bc08-2da52e97fa35" />
+
+Webserver3
+<img width="1915" height="1135" alt="image" src="https://github.com/user-attachments/assets/10b3e913-8e56-4b3d-8b78-b77ad6782f8d" />
+
+Now click on the button Multi-Execute in the Mobaxterm app > It will run the commands in all the servers Webserver 1,2,3
+<img width="1917" height="1125" alt="image" src="https://github.com/user-attachments/assets/901f344d-df98-4081-b7c3-3555e401f6ad" />
+switch to root user 
+<img width="1917" height="1140" alt="image" src="https://github.com/user-attachments/assets/f840318e-70f7-45fd-a676-f24012d4f022" />
+create user and set password in all the webservers 
+<img width="1917" height="1150" alt="image" src="https://github.com/user-attachments/assets/e98827f4-502f-4991-93e5-ed92fdd50c37" />
+we created the user - ansadmin and set the password as ansadmin123 sucessfully in all the servers.
+
+now add the user to sudo file - execute visudo command
+<img width="1917" height="1125" alt="image" src="https://github.com/user-attachments/assets/af35dbeb-844d-4042-924c-9de2ba2a3ae7" />
+<img width="1912" height="1135" alt="image" src="https://github.com/user-attachments/assets/39441207-6347-40f2-8b62-12177f589322" />
+press ctrl + x and ctrl + y to save the file and exit.
+<img width="1917" height="1125" alt="image" src="https://github.com/user-attachments/assets/a07bb9c6-4bc5-4042-9480-3458f61bc618" />
+now execute the command vi /etc/ssh/sshd_config
+<img width="1916" height="1145" alt="image" src="https://github.com/user-attachments/assets/c4040061-7e29-494e-a98a-4f4c7883b2a8" />
+now set the passwordauthentication yes > save the file and exit
+<img width="1917" height="1147" alt="image" src="https://github.com/user-attachments/assets/e1412b08-3f55-4ad7-af51-32755b995109" />
+now reload the config file using the command service sshd reload
+<img width="1917" height="1140" alt="image" src="https://github.com/user-attachments/assets/e336b9eb-b15a-40f9-bc4b-25e381b38f43" />
+now switch to ansadmin user using command su ansadmin
+<img width="1917" height="1137" alt="image" src="https://github.com/user-attachments/assets/bc086715-beea-43aa-b3c4-44a45a6748aa" />
+
+Now we need to give the keypair of ansible control node using ip address to all the servers - it is a one time configuration
+<img width="1916" height="1112" alt="image" src="https://github.com/user-attachments/assets/87e8e7e2-13e2-4d12-a1d1-bef4a92b2139" />
+connect to your ansible control node > switch to ansible user using command su ansible 
+<img width="1921" height="1085" alt="image" src="https://github.com/user-attachments/assets/9f9debf0-82e5-4735-aaf7-5bdc4cffa242" />
+check the ansible version using command ansible --version
+<img width="1930" height="1080" alt="image" src="https://github.com/user-attachments/assets/bd705aca-5560-4811-b33b-b897ca703e7e" />
+this is the ansible control node main server
+<img width="1912" height="1141" alt="image" src="https://github.com/user-attachments/assets/211c2d78-6f08-4a00-9a68-c4df68d49e57" />
+All these three are the webservers.
+We are managing all these web servers using the ansible control node.
+Run ls -la command in ansible control node to see the keygen pair generated in .ssh file
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/c0223b79-8ec2-48ec-bcbf-2ba76b8e04fa" />
+cd into the .ssh directory and run the ls command > we see the public key and private key inside the .ssh directory.
+<img width="1923" height="1090" alt="image" src="https://github.com/user-attachments/assets/5be2068f-9e86-45b3-aace-62284fab62db" />
+Run the below command to copy the public key to the target nodes. We need to give the public key in .ssh directory to all the webservers
+ssh-copy-id ansadmin@13.232.93.7  this is the public ip address of webserver 1 
+so we are giving the public key present in .ssh directory of the ansible control node to all the webservers - present giving to webserver1
+<img width="1936" height="1082" alt="image" src="https://github.com/user-attachments/assets/def93c42-5181-4261-a363-7a8485f62202" />
+<img width="1917" height="1152" alt="image" src="https://github.com/user-attachments/assets/33eb3b15-fd6f-497b-b34c-46ae0718a000" />
+we see the .ssh directory present only in webserver 1 because we shared the public key present in .ssh directory of ansible control node to only webserver 1
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/14586cff-3a2f-441c-9a61-5b7476b1a5a9" />
+now let us give the public key to webserver 2
+<img width="1939" height="1086" alt="image" src="https://github.com/user-attachments/assets/748dbdb6-0ff9-4f7c-9981-3dc281e81325" />
+now let us give the public key to webserver 3
+<img width="1933" height="1087" alt="image" src="https://github.com/user-attachments/assets/673bbc58-9ea7-4260-a2ba-fb98d4a2016f" />
+now we configured our ansible control with all the webservers so now this control node can communicate with all the webservers.
 
 
 
