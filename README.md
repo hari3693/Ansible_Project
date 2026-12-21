@@ -194,6 +194,92 @@ now let us give the public key to webserver 3
 <img width="1933" height="1087" alt="image" src="https://github.com/user-attachments/assets/673bbc58-9ea7-4260-a2ba-fb98d4a2016f" />
 now we configured our ansible control with all the webservers so now this control node can communicate with all the webservers.
 
-
+<img width="1033" height="578" alt="image" src="https://github.com/user-attachments/assets/48bf558a-dd75-4b9f-a6b9-33cd44e2e138" />
+Inventory file or Host File - contains the ip address of all the managed nodes
+The default directory of ansible is /etc/ansible/
+cd into the /etc/ansible/
+we need to create the Host file in this path or directory only , ansible playbook also need to create in this directory only
+<img width="801" height="201" alt="image" src="https://github.com/user-attachments/assets/270075c2-aac6-4098-a413-8be85f8d6f2b" />
+Create a Host file in this directory using the below command sudo vi hostfile
+<img width="816" height="236" alt="image" src="https://github.com/user-attachments/assets/6a7c3d3a-a848-4f42-833f-560935304627" />
+copy and paste the private ip address of all the webservers or nodes and save the file
+<img width="1930" height="1087" alt="image" src="https://github.com/user-attachments/assets/800a4ce7-2998-4ba5-b05c-b6874bab9581" />
+Now configuration is completed.
+Re-name the hostfile to hosts using the command sudo mv hostfile hosts
+<img width="870" height="242" alt="image" src="https://github.com/user-attachments/assets/46395f02-dfbf-442a-bb08-e8e420ecb11f" />
+check if your ansible node is able to communicate with the target nodes using the below command
+ansible all -m ping
+<img width="1921" height="1091" alt="image" src="https://github.com/user-attachments/assets/152cea5e-c777-48fb-861c-78216ea4f4e9" />
+failed to ping to the two hosts
+Run the below three commands
+Replace the public IPs with private IPs in the inventory file
+sudo sed -i 's/13\.127\.176\.118/172.31.2.200/; s/16\.4\.38\.239/172.31.4.25/' /etc/ansible/hosts
+Trust the two private IPs' SSH host keys
+ssh-keyscan -t ed25519 172.31.2.200 172.31.4.25 >> ~/.ssh/known_hosts
+Test Ansible connectivity across all managed nodes
+ansible all -m ping
+<img width="1930" height="1102" alt="image" src="https://github.com/user-attachments/assets/d275d0e6-f911-4d00-9de7-de5b04395cfb" />
+we can see that the control node can able to communicate to the all the other nodes sucessfully.
+<img width="935" height="532" alt="image" src="https://github.com/user-attachments/assets/15809502-a676-4725-b35b-1421c27f3ef5" />
+<img width="1087" height="472" alt="image" src="https://github.com/user-attachments/assets/68c28276-4131-4fdc-ae77-fc325b1d5532" />
+<img width="1058" height="567" alt="image" src="https://github.com/user-attachments/assets/822cfe8f-8ff5-4fa8-a7b4-dc4bfbf7f8b8" />
+<img width="736" height="305" alt="image" src="https://github.com/user-attachments/assets/0c1555dc-df06-457b-800c-84dc47bd356e" />
+if we execute ansible prod -m ping = it will execute in the prod environment
+if we execute ansible test -m ping = it will execute in the test environment
+ping is the module
+-a and -m are the attributes
+<img width="990" height="370" alt="image" src="https://github.com/user-attachments/assets/306d4a84-22b2-431b-9e99-e0d725c775b6" />
+Run the command ansible all -a "uname -a"   = it will give the properties of the hosts
+<img width="1933" height="1097" alt="image" src="https://github.com/user-attachments/assets/1714ace1-be24-45d3-bf37-7a7ebfb6ff82" />
+Run the below command to view the Disk space of all the servers or hosts running
+ansible all -a "df -h"
+<img width="1934" height="1102" alt="image" src="https://github.com/user-attachments/assets/4701880b-28e4-4d54-8a4c-571081d98aa3" />
+so using this ansible control node we can install or uninstall or create a file or delete a file anything on all the nodes at a time.
+<img width="653" height="236" alt="image" src="https://github.com/user-attachments/assets/f8c550a8-14b0-4b5d-b417-997afee07ce1" />
+<img width="1040" height="235" alt="image" src="https://github.com/user-attachments/assets/95a5e716-bcfe-424f-a36d-8a77494fb55c" />
+now run the command systemctl status httpd in all the nodes = it will show message as service not found
+<img width="1917" height="1147" alt="image" src="https://github.com/user-attachments/assets/dbef8557-ac66-4329-a868-5da3eb5a3dfd" />
+Now we use the ansible control node to install the httpd service in all the nodes using the below command
+ansible all -m yum -a "name=httpd state=present" -b
+all = all nodes
+-m = module
+yum = module name
+-a = attribute
+name = service name
+state = present means installing the software absent means uninstalling the software
+-b = means become a root user
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/8d53db0e-4fea-413a-bee4-6831306d4880" />
+<img width="1917" height="1092" alt="image" src="https://github.com/user-attachments/assets/d9cb5da3-3949-42fe-8d25-4939a280555f" />
+we see that the ansible installed the httpd service in all the nodes
+Now go back to the nodes and check the status of httpd service
+<img width="1910" height="1140" alt="image" src="https://github.com/user-attachments/assets/3fa3a767-1e30-487c-b708-818f6b4c4a6c" />
+httpd service is installed in all the nodes.
+Go to the link to koow about the ansible commands
+<img width="1917" height="882" alt="image" src="https://github.com/user-attachments/assets/2774b530-00aa-49e0-ace8-177cf76d3892" />
+https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/service_module.html
+Let us start the httpd service installed in all the nodes using ansible control node.
+ansible all -m service -a "name=httpd state=started" -b
+<img width="1917" height="1085" alt="image" src="https://github.com/user-attachments/assets/478b05a4-f5e0-44ad-98a0-41fc79f650fd" />
+httpd service is started in all the nodes
+Now go to the nodes and verify the httpd service status
+<img width="1896" height="1147" alt="image" src="https://github.com/user-attachments/assets/d2cfe6f7-5668-447b-a43f-8d5e50633972" />
+Let us try to deploy a simple file in all the nodes
+Go to the root directory in all the nodes using command 
+cd /var/www/html
+run the ls command
+<img width="1917" height="1137" alt="image" src="https://github.com/user-attachments/assets/4ba3916f-46c8-4b00-bc44-c1fb3d869167" />
+we dont have any  files here
+now in security group of the webserver1 > open the port http in security group
+<img width="1917" height="1075" alt="image" src="https://github.com/user-attachments/assets/5ccff25f-799a-4dd2-aa2e-fe80f3a46213" />
+open the ip address of the webserver 1 in any browser and check it is working with http or not
+<img width="911" height="256" alt="image" src="https://github.com/user-attachments/assets/e9f23f88-8d75-4808-82e1-a90fada9e7c2" />
+it is working fine
+now let us deploy a web application into all the nodes using ansible control node
+sudo vi index.html
+<img width="1917" height="1091" alt="image" src="https://github.com/user-attachments/assets/55b87ac7-f55a-4475-9c78-66497249e4ed" />
+<img width="1934" height="1082" alt="image" src="https://github.com/user-attachments/assets/526421c2-4891-47e5-b251-499aa333ccbe" />
+ansible all -m copy -a "src=/etc/ansible/index.html dest=/var/www/html/index.html mode=0644" -b
+<img width="1917" height="1096" alt="image" src="https://github.com/user-attachments/assets/84f2f38b-41dc-49d4-b80f-3f8a06e3e15b" />
+<img width="797" height="182" alt="image" src="https://github.com/user-attachments/assets/9b4d1e22-b039-486d-9b31-c2dac69512da" />
 
 
