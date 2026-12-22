@@ -282,4 +282,112 @@ ansible all -m copy -a "src=/etc/ansible/index.html dest=/var/www/html/index.htm
 <img width="1917" height="1096" alt="image" src="https://github.com/user-attachments/assets/84f2f38b-41dc-49d4-b80f-3f8a06e3e15b" />
 <img width="797" height="182" alt="image" src="https://github.com/user-attachments/assets/9b4d1e22-b039-486d-9b31-c2dac69512da" />
 
+Date - 16/12/2026
+Start the httpd service in all the nodes.
+<img width="1917" height="1090" alt="image" src="https://github.com/user-attachments/assets/27b6bfe5-3600-4d40-a1ca-9ba832c53179" />
+httpd service started in all the nodes
+verify the httpd service started or not in all the nodes.
+<img width="1917" height="1147" alt="image" src="https://github.com/user-attachments/assets/72a5bd8f-fff8-46b9-b8e9-e54f531c9cba" />
+httpd service is started in all the nodes.
 
+Ansible Playbook
+<img width="1483" height="775" alt="image" src="https://github.com/user-attachments/assets/1400de98-8fbc-44b8-ab24-6a7d12e09879" />
+<img width="1153" height="612" alt="image" src="https://github.com/user-attachments/assets/736a2050-8f59-4b1e-816b-5b19358e665a" />
+<img width="1072" height="540" alt="image" src="https://github.com/user-attachments/assets/03f3333f-021a-4e53-b800-91308dba8154" />
+<img width="1462" height="786" alt="image" src="https://github.com/user-attachments/assets/b0b91b0c-05b6-4f98-be41-a392bfc25854" />
+<img width="1425" height="800" alt="image" src="https://github.com/user-attachments/assets/b90dff32-3136-46ef-94a6-2dfb8eb26451" />
+Let us create the user using the playbook
+run the command sudo vi creating_user.yml
+<img width="761" height="202" alt="image" src="https://github.com/user-attachments/assets/84a9918f-aede-45ca-96eb-300d90bf6c0d" />
+link for the ansible modules
+https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/user_module.html
+<img width="1917" height="1105" alt="image" src="https://github.com/user-attachments/assets/f6f0d0b5-ed83-49be-ac6a-0bf1acd43665" />
+<img width="1932" height="1082" alt="image" src="https://github.com/user-attachments/assets/5d403f59-7b50-4ff5-85ed-bc1b454477ce" />
+we create the playbook to create the user
+now run the playbook using the command ansible-playbook creating_user.yml
+<img width="1920" height="1095" alt="image" src="https://github.com/user-attachments/assets/62944f7b-3dbd-4ebd-a39c-87731326b5c3" />
+created the user sucessfully in all the nodes using playbook yaml file in the control-node.
+now verify the user is created in all the nodes by running the command 
+cat /etc/passwd
+<img width="1917" height="1140" alt="image" src="https://github.com/user-attachments/assets/dcfadc27-9029-4cef-84ad-760f043645d7" />
+now cd into the cd /var/www/html than run the ls command  and remove the index.html file using the command sudo rm index.html
+<img width="1917" height="1126" alt="image" src="https://github.com/user-attachments/assets/bcc51a37-ee63-461e-88a8-3b52078ea85f" />
+
+Remove the httpd service from all the nodes - using the ansible control node
+ansible all -m yum -a "name=httpd state=absent" -b
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/16936675-3daa-44f5-8faa-a70d8e83b82c" />
+verify the httpd service is removed in all the nodes.
+<img width="1917" height="1146" alt="image" src="https://github.com/user-attachments/assets/69e423c2-50c6-4c3c-a584-ad49d82a6f9e" />
+httpd service is removed from all the nodes.
+
+Let us Install the JAVA in all the nodes using the playbook in control node
+Let us create the file name install_java.yml using below command
+sudo vi install_java.yml
+<img width="1923" height="1082" alt="image" src="https://github.com/user-attachments/assets/85f0285b-2fde-4cdb-8a41-d12a50fd169a" />
+<img width="1935" height="1077" alt="image" src="https://github.com/user-attachments/assets/0482a73d-8e28-4b50-88d4-d1b0ab0299a2" />
+we created the playbook to install the java on all the nodes and saved it but we did not executed the playbook
+check the java --version in all the nodes
+it will show command not found as output.
+<img width="1917" height="1140" alt="image" src="https://github.com/user-attachments/assets/952bd3f7-897a-4f87-9435-e71eead68568" />
+view the yml file created using below command
+cat install_java.yml
+<img width="1936" height="1077" alt="image" src="https://github.com/user-attachments/assets/2716e44e-8ab2-43fc-ab40-4b5100afc4f5" />
+Now run the playbook usinhg the below command
+ansible-playbook install_java.yml
+<img width="1928" height="1102" alt="image" src="https://github.com/user-attachments/assets/0580b7ff-41fd-4d7b-95cd-eb9bbfaefc77" />
+installed the java on all the nodes
+verify the java installation in all the nodes
+<img width="1917" height="1137" alt="image" src="https://github.com/user-attachments/assets/319f6cd7-7b70-4bde-9d00-5c9f9a25badb" />
+Java is installed in all the nodes sucessfully
+
+Let us create another yaml file and place the source code inside it.
+Generate the html source code using the chatgpt
+<img width="1917" height="1100" alt="image" src="https://github.com/user-attachments/assets/85f0b302-43bf-401f-90db-adf2fdf9b546" />
+before creating the new index.html file remove the old index.html file first
+sudo rm index.html
+<img width="772" height="256" alt="image" src="https://github.com/user-attachments/assets/ea374aa3-bc3c-48ed-afba-70b642d6e0a0" />
+we removed the index.html file sucessfully.
+Let us create the new index.html file and deploy the code into the file.
+run the command sudo vi index.html
+<img width="697" height="166" alt="image" src="https://github.com/user-attachments/assets/56a2623f-9604-4f3c-8d92-7aaa49606c2e" />
+<img width="1937" height="1086" alt="image" src="https://github.com/user-attachments/assets/9bef2716-07d0-4fe0-adcd-f3bcb64bf11d" />
+Now we will write the playbook to copy this source code from the ansible control node and deploy it into all the nodes.
+first copy the below playbook script
+<img width="577" height="592" alt="image" src="https://github.com/user-attachments/assets/48b20758-e833-43aa-a165-2e62562b80ea" />
+run the below command to create the yml file in the control node > paste the above yml script inside it and save the file.
+sudo vi app_deploy.yml
+<img width="745" height="312" alt="image" src="https://github.com/user-attachments/assets/6cf1a488-7e5c-4a31-9c8c-52eb13a803e5" />
+<img width="1936" height="1091" alt="image" src="https://github.com/user-attachments/assets/fbc1c559-4533-47c4-8296-975dbd2ee1c2" />
+<img width="715" height="130" alt="image" src="https://github.com/user-attachments/assets/549b6c1e-c94a-4478-a193-483284205990" />
+we sucessfully created the file and put the playbook script inside the yml file.
+Now run the ansible playbook using the below command
+ansible-playbook app-deploy.yml --check
+--check is used to check the playbook script is written correctly or not.
+if we remove the check than the playbook will directly execute.
+<img width="971" height="332" alt="image" src="https://github.com/user-attachments/assets/791751c8-be3a-4944-8b43-dc4b953f953e" />
+<img width="982" height="95" alt="image" src="https://github.com/user-attachments/assets/3cb0e2d8-b205-4b88-b98a-11533ed745b6" />
+showing some error
+ansible-playbook app_deploy.yml --check
+<img width="1941" height="1072" alt="image" src="https://github.com/user-attachments/assets/be58d248-1f69-491f-97e3-faebe120fff0" />
+done the checks and executed the dry run of the code.
+it is failed because the httpd service is not found in the server.
+<img width="1911" height="1197" alt="image" src="https://github.com/user-attachments/assets/8a2bb611-8538-4f99-bac7-80401abbb377" />
+currently httpd service is not found in all the nodes
+<img width="1917" height="1137" alt="image" src="https://github.com/user-attachments/assets/1214c98b-734b-464e-b69c-9cf1299bcfc1" />
+currently no application is deployed in any of the nodes
+Run the command without --check
+ansible-playbook app_deploy.yml
+<img width="1937" height="1092" alt="image" src="https://github.com/user-attachments/assets/b17df066-0969-4543-b21e-0adc20e5eaa9" />
+now we deploy the code in all the nodes sucessfully using the playbook.
+Now verify the httpd service is running or not in all the nodes using the command systemctl status httpd
+<img width="1917" height="1150" alt="image" src="https://github.com/user-attachments/assets/67c29577-dc84-4a53-b2dc-4fcb1cff5bde" />
+httpd service is up and running in all the nodes.
+run the ls command and check the index.html is deployed or not
+<img width="1917" height="1155" alt="image" src="https://github.com/user-attachments/assets/ea8ba62e-0f93-4d6a-aa69-f303bc65b6d4" />
+all the nodes showing the index.html
+Now copy the ip address of any of the node and verify the code is deployed or not
+<img width="1917" height="876" alt="image" src="https://github.com/user-attachments/assets/d5376dcf-e368-4977-8830-f7b2f24bf897" />
+<img width="1917" height="855" alt="image" src="https://github.com/user-attachments/assets/239eef3a-4a46-44a3-8ee7-93bbbef8d3c2" />
+<img width="1917" height="875" alt="image" src="https://github.com/user-attachments/assets/fcf8aa06-2909-4b82-9a30-2545ec5fc40c" />
+We saw that the code is deployed sucessfully in all the nodes.
+we can  integrate the jenkins with ansible to deploy the code automatically in all the nodes.
